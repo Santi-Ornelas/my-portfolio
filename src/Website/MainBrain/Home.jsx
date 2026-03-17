@@ -1,23 +1,18 @@
-import React, { useEffect, Suspense } from 'react';
+import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 import Hero from '../Hero';
+import SummaryCards from '../Home/SummaryCards';
 import About from '../About';
-import Skills from '../Skills';
+import ProfessionalJourney from '../ProfessionalJourney';
 import Projects from '../Projects';
-import BehindTheResume from '../BehindResume';
+import LifeAndInterests from '../BehindResume';
 import ContactSection from '../../Components/ContactSection';
 
-import block1 from '../../Assets/blockfin-1.webp';
-import block2 from '../../Assets/blockfin-2.webp';
-import block3 from '../../Assets/blockfin-3.webp';
-import block4 from '../../Assets/blockfin-4.webp';
-import block5 from '../../Assets/blockfin-5.webp';
-
 import { personalData } from '../../data/profilePersonalData';
-import { experiences }  from '../../data/profileExperience';
-import { educations }  from '../../data/profileEdu';
+import { experiences } from '../../data/profileExperience';
+import { educations } from '../../data/profileEdu';
 
 import html from '../../Assets/html.svg';
 import css from '../../Assets/css.svg';
@@ -32,11 +27,6 @@ import matlab from '../../Assets/matlab.svg';
 import numpy from '../../Assets/numpy.svg';
 import pandas from '../../Assets/pandas.svg';
 import postgresql from '../../Assets/postgresql.svg';
-
-const Experience = React.lazy(() => import('../Experience'));
-const Education = React.lazy(() => import('../Education'));
-
-console.log("💥 personalData check", personalData);
 
 const Home = () => {
   useEffect(() => {
@@ -58,54 +48,44 @@ const Home = () => {
     { name: 'PostgreSQL', icon: postgresql },
     { name: 'Figma', icon: figma },
   ];
-  const behindTheResume = [
+
+  const lifeStories = [
     {
-      title: "Core Beliefs: Built on Discipline, Not Just Talent",
-      description: "I believe talent fades without grit. What drives me is hard work, curiosity, and the pride of owning what I build. Growth starts with steep challenges and showing up, even when it’s hard.",
-      image: block1,
+      title: 'Core Beliefs: Built on Discipline, Not Just Talent',
+      description: 'I believe talent fades without grit. What drives me is hard work, curiosity, and the pride of owning what I build. Growth starts with steep challenges and showing up, even when it\'s hard.',
+      image: null,
     },
     {
-      title: "Physical Test: 26.2 Miles of Pure Will",
-      description: "I ran the San Francisco Marathon with no proper training — just to prove to myself I could. The aftermath? Brutal. The lesson? You’re capable of far more than comfort allows.",
-      image: block2,
+      title: 'Physical Test: 26.2 Miles of Pure Will',
+      description: 'I ran the San Francisco Marathon with no proper training — just to prove to myself I could. The aftermath? Brutal. The lesson? You\'re capable of far more than comfort allows.',
+      image: null,
     },
     {
-      title: "Mental Expansion: 150 Books in 3 Years",
-      description: "During my Bachelor's, I pushed my cognitive limits by devouring books across finance, psychology, philosophy, and politics. Neuroplasticity is real — your brain becomes what you feed it.",
-      image: block3,
+      title: 'Mental Expansion: 150 Books in 3 Years',
+      description: 'During my Bachelor\'s, I pushed my cognitive limits by devouring books across finance, psychology, philosophy, and politics. Neuroplasticity is real — your brain becomes what you feed it.',
+      image: null,
     },
     {
-      title: "Curiosity Frontier: Genetic Engineering and Biotechnology at Stanford",
-      description: "While at Oliver Wyman, I dove deep into genetic tech through an advanced Stanford course. Why? To understand how innovation reshapes life, food, medicine, and the societies we build.",
-      image: block4,
+      title: 'Curiosity Frontier: Genetic Engineering at Stanford',
+      description: 'While at Oliver Wyman, I dove deep into genetic tech through an advanced Stanford course. To understand how innovation reshapes life, food, medicine, and the societies we build.',
+      image: null,
     },
     {
-      title: "Early Grit: Crushed Military School as a Freshman",
-      description: "As the first Hispanic to earn ‘Cadet of the Year’ in a 200+ cohort, I learned discipline young. Became a member of the National Junior Honor Society and completed 100+ hours of community service.",
-      image: block5,
+      title: 'Early Grit: Cadet of the Year',
+      description: 'As the first Hispanic to earn \'Cadet of the Year\' in a 200+ cohort, I learned discipline young. National Junior Honor Society and 100+ hours of community service.',
+      image: null,
     },
   ];
 
   return (
-    <div className="bg-[#0d1224] text-gray-100 min-h-screen w-full relative overflow-x-hidden">
-      <img
-        src="/hero.svg"
-        alt="Hero background"
-        loading="lazy"
-        className="absolute top-0 left-0 w-full h-full object-cover -z-10 opacity-30"
-      />
-      <main className="pt-[100px] flex flex-col items-center px-4 mb-20 md:px-10 lg:px-24 w-full max-w-screen-xl mx-auto space-y-24">
+    <div className="dark:bg-[#0d1224] bg-slate-50 dark:text-gray-100 text-slate-900 min-h-screen w-full relative overflow-x-hidden transition-colors duration-300">
+      <main className="flex flex-col items-center px-4 md:px-10 lg:px-16 w-full max-w-screen-xl mx-auto space-y-32 pb-20">
         <Hero personalData={personalData} />
-        <About personalData={personalData} />
-        <Suspense fallback={<div>Loading experience...</div>}>
-          <Experience experiences={experiences} />
-        </Suspense>
-        <Skills skillsData={skillsData} />
+        <SummaryCards />
+        <About personalData={personalData} skillsData={skillsData} />
+        <ProfessionalJourney experiences={experiences} educations={educations} />
         <Projects />
-        <Suspense fallback={<div>Loading education...</div>}>
-          <Education educations={educations} />
-        </Suspense>
-        <BehindTheResume behindTheResume={behindTheResume} />
+        <LifeAndInterests lifeStories={lifeStories} />
         <ContactSection />
       </main>
     </div>

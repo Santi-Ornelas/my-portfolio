@@ -1,39 +1,74 @@
-import React from "react";
+import React from 'react';
 
-const BehindTheResume = ({ behindTheResume }) => {
+const storyEmojis = ['💪', '🏃', '📚', '🧬', '🎖️'];
+
+const LifeAndInterests = ({ lifeStories }) => {
+  if (!lifeStories || lifeStories.length === 0) return null;
+
   return (
-    <section id="behind-the-resume" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]" data-aos="fade-up">
-      <img src="/section.svg"  width="368" height="150" alt="Section Background" loading="lazy" className="absolute top-0 -z-10" />
+    <section id="life-and-interests" className="w-full" data-aos="fade-up">
 
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Behind the Resume
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
+      {/* Section Header */}
+      <div className="text-center mb-12">
+        <p className="section-eyebrow">Beyond the code</p>
+        <h2 className="section-heading">Life &amp; Interests 🌍</h2>
+        <div className="section-divider" />
+        <p className="dark:text-slate-400 text-slate-600 text-sm mt-4 max-w-xl mx-auto">
+          The experiences, challenges, and obsessions that shape who I am outside of work.
+        </p>
       </div>
 
-      {behindTheResume && behindTheResume.length > 0 && behindTheResume.map((item, index) => (
-        <div key={index} className="rounded-lg border border-[#1b2c68a0] bg-gradient-to-r from-[#0d1224] to-[#0a0d37] shadow-lg overflow-hidden">
-          <div className="h-48 w-full overflow-hidden">
-            <img
-              src={item.image}
-              alt={item.title}
-              loading="lazy"
-              className="rounded-lg mx-auto w-full h-full object-contain"
-            />
-          </div>
+      {/* Bento grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {lifeStories.map((item, i) => (
+          <div
+            key={i}
+            className={`group relative rounded-2xl overflow-hidden dark:border border
+              dark:border-slate-700/50 border-slate-200
+              dark:hover:border-blue-500/30 hover:border-blue-400/30
+              dark:hover:shadow-xl hover:shadow-xl
+              dark:hover:shadow-blue-500/10 hover:shadow-blue-100/40
+              hover:-translate-y-1 transition-all duration-500
+              ${i === 0 ? 'md:col-span-2' : ''}`}
+            data-aos="fade-up"
+            data-aos-delay={i * 80}
+          >
+            {/* Image area / placeholder */}
+            <div className={`w-full overflow-hidden bg-gradient-to-br from-blue-500/20 to-purple-600/20
+              flex items-center justify-center ${i === 0 ? 'h-56' : 'h-44'}`}>
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              ) : (
+                <span className="text-5xl opacity-60 group-hover:scale-110 transition-transform duration-500">
+                  {storyEmojis[i] || '✨'}
+                </span>
+              )}
+            </div>
 
-          <div className="p-5">
-            <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
-            <p className="text-gray-300 text-sm">{item.description}</p>
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1224] dark:via-[#0d1224]/80
+              via-slate-900/60 to-transparent pointer-events-none" />
+
+            {/* Content overlaid at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 p-5">
+              <h3 className="text-base font-bold text-white mb-1 drop-shadow-lg">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed drop-shadow-md line-clamp-2">
+                {item.description}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+
     </section>
   );
 };
 
-export default BehindTheResume;
+export default LifeAndInterests;

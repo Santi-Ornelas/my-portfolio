@@ -14,9 +14,9 @@ function ContactForm() {
     e.preventDefault();
 
     const formData = new FormData(form.current);
-    const name = formData.get("from_name");
-    const email = formData.get("from_email");
-    const message = formData.get("message");
+    const name = formData.get('from_name');
+    const email = formData.get('from_email');
+    const message = formData.get('message');
 
     if (!name || !email || !message) {
       setError({ ...error, required: true });
@@ -31,79 +31,78 @@ function ContactForm() {
     try {
       setIsLoading(true);
       await emailjs.sendForm(
-        "service_g0ko73d",
-        "template_qq43csh",
+        'service_g0ko73d',
+        'template_qq43csh',
         form.current,
-        "i4wWuhkl1Vu-z_ktm"
+        'i4wWuhkl1Vu-z_ktm'
       );
-      toast.success("Message sent successfully!");
+      toast.success('Message sent successfully!');
       form.current.reset();
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong.");
+      setError({ email: false, required: false });
+    } catch (err) {
+      console.error(err);
+      toast.error('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
+  const inputClass = `w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200
+    dark:bg-slate-800/50 bg-white
+    dark:border border dark:border-slate-600/50 border-slate-200
+    dark:text-slate-200 text-slate-800
+    dark:placeholder-slate-500 placeholder-slate-400
+    focus:border-blue-500 dark:focus:border-blue-400
+    focus:ring-2 focus:ring-blue-500/20`;
+
   return (
-    <div>
-      <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">Contact with me</p>
-      <form
-        ref={form}
-        onSubmit={handleSendMail}
-        className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5"
+    <form ref={form} onSubmit={handleSendMail} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium dark:text-slate-300 text-slate-700">Your Name</label>
+        <input name="from_name" type="text" placeholder="Santiago Ornelas" className={inputClass} required />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium dark:text-slate-300 text-slate-700">Email Address</label>
+        <input name="from_email" type="email" placeholder="hello@example.com" className={inputClass} required />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium dark:text-slate-300 text-slate-700">Subject</label>
+        <input name="subject" type="text" placeholder="What's this about?" className={inputClass} />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium dark:text-slate-300 text-slate-700">Message</label>
+        <textarea
+          name="message"
+          rows="5"
+          placeholder="Tell me about your project, opportunity, or just say hi..."
+          className={`${inputClass} resize-none`}
+          required
+        />
+      </div>
+
+      {error.required && (
+        <p className="text-sm text-red-400">All fields are required.</p>
+      )}
+      {error.email && (
+        <p className="text-sm text-red-400">Please enter a valid email address.</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="flex items-center justify-center gap-2 rounded-full
+          bg-gradient-to-r from-blue-500 to-purple-600
+          text-white text-sm font-medium px-8 py-3
+          hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105
+          disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100
+          transition-all duration-200"
       >
-        <p className="text-sm text-[#d3d8e8] mb-6">
-          If you have any questions or opportunities, feel free to reach out. I’m open to work and collaboration.
-        </p>
-
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Name:</label>
-            <input
-              name="from_name"
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] px-3 py-2"
-              type="text"
-              required
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Email:</label>
-            <input
-              name="from_email"
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] px-3 py-2"
-              type="email"
-              required
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-base">Your Message:</label>
-            <textarea
-              name="message"
-              rows="4"
-              className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] px-3 py-2"
-              required
-            />
-          </div>
-
-          {error.required && <p className="text-sm text-red-400">All fields are required!</p>}
-          {error.email && <p className="text-sm text-red-400">Please enter a valid email!</p>}
-
-          <div className="flex justify-center">
-            <button
-              type="submit"
-              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-8 py-3 text-white hover:gap-3"
-              disabled={isLoading}
-            >
-              {isLoading ? "Sending..." : <>Send Message <TbMailForward size={20} /></>}
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
+        {isLoading ? 'Sending...' : <><span>Send Message</span> <TbMailForward size={18} /></>}
+      </button>
+    </form>
   );
 }
 
