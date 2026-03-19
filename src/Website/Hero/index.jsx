@@ -1,4 +1,3 @@
-import React from 'react';
 import { BsGithub, BsLinkedin } from 'react-icons/bs';
 import { SiLeetcode } from 'react-icons/si';
 import { RiContactsFill } from 'react-icons/ri';
@@ -178,7 +177,7 @@ const Hero = ({ personalData }) => {
                 <div>
                   <span className="ml-12 lg:ml-24 text-blue-400">this.</span>
                   <span className="dark:text-white text-slate-700">skills.length</span>
-                  <span className="text-amber-400 mx-1">>=</span>
+                  <span className="text-amber-400 mx-1">=</span>
                   <span className="text-orange-400">5</span>
                 </div>
                 <div><span className="ml-8 lg:ml-16 dark:text-slate-400 text-slate-500">{');'}</span></div>

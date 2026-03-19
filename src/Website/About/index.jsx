@@ -8,7 +8,7 @@ const About = ({ personalData, skillsData }) => {
       {/* Section Header */}
       <div className="text-center mb-12">
         <p className="section-eyebrow">Get to know me</p>
-        <h2 className="section-heading">About Me 👤</h2>
+        <h2 className="section-heading">About Me</h2>
         <div className="section-divider" />
       </div>
 
@@ -32,19 +32,13 @@ const About = ({ personalData, skillsData }) => {
             {/* Glow ring */}
             <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600
               rounded-2xl blur-2xl opacity-25 scale-110 pointer-events-none" />
-            {/* Placeholder */}
-            <div className="relative rounded-2xl w-64 h-80 overflow-hidden
-              dark:border border dark:border-slate-700/50 border-slate-200
-              bg-gradient-to-br from-blue-500/20 to-purple-600/20
-              flex items-center justify-center group cursor-pointer
-              hover:scale-105 transition-transform duration-500">
-              <div className="text-center">
-                <div className="text-6xl mb-3">👤</div>
-                <p className="text-xs dark:text-slate-400 text-slate-500 px-4">
-                  Profile photo coming soon
-                </p>
-              </div>
-            </div>
+            <img
+              src={personalData.profile}
+              alt={personalData.name}
+              className="relative rounded-2xl w-64 h-80 object-cover object-top
+                dark:border border dark:border-slate-700/50 border-slate-200
+                hover:scale-105 transition-transform duration-500"
+            />
           </div>
         </div>
       </div>

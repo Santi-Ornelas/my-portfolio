@@ -51,28 +51,28 @@ const Home = () => {
 
   const lifeStories = [
     {
-      title: 'Core Beliefs: Built on Discipline, Not Just Talent',
-      description: 'I believe talent fades without grit. What drives me is hard work, curiosity, and the pride of owning what I build. Growth starts with steep challenges and showing up, even when it\'s hard.',
+      title: 'Biohacking: Optimizing my Body',
+      description: 'I track everything—sleep with Oura, recovery with Whoop, macros down to the gram. Cold exposure, supplementation, memory games, neural optimization. I\'m not chasing "perfect." I\'m testing what\'s actually possible when you treat your biology like a system you can improve.',
       image: null,
     },
     {
-      title: 'Physical Test: 26.2 Miles of Pure Will',
-      description: 'I ran the San Francisco Marathon with no proper training — just to prove to myself I could. The aftermath? Brutal. The lesson? You\'re capable of far more than comfort allows.',
+      title: 'Bodybuilding: Discipline in Motion',
+      description: '365 lb squat. 245 lb bench. Thousands of hours of showing up when I didn\'t feel like it. I\'m not trying to be a pro—I just love the process. This is the only body I get, and taking care of it is non-negotiable.',
       image: null,
     },
     {
-      title: 'Mental Expansion: 150 Books in 3 Years',
-      description: 'During my Bachelor\'s, I pushed my cognitive limits by devouring books across finance, psychology, philosophy, and politics. Neuroplasticity is real — your brain becomes what you feed it.',
+      title: 'Football: FC Barcelona & the Beautiful Game',
+      description: 'Die-hard FC Barcelona fan. Rafael Márquez was my idol growing up—first Mexican to lift the Champions League. Now I watch every match and argue tactics with anyone who\'ll listen. Pedri\'s my current favorite. Football isn\'t just a sport—it\'s a shared language across borders and cultures.',
       image: null,
     },
     {
-      title: 'Curiosity Frontier: Genetic Engineering at Stanford',
-      description: 'While at Oliver Wyman, I dove deep into genetic tech through an advanced Stanford course. To understand how innovation reshapes life, food, medicine, and the societies we build.',
+      title: 'Learning: 100+ Books a Year',
+      description: 'I read obsessively—finance, neuroscience, philosophy, history, politics. 300 books, papers and docs during my Bachelor\'s alone. I\'ve taken Stanford genetic engineering courses for fun and gone down neuroplasticity rabbit holes at 2 AM. Learning is how I make sense of the world.',
       image: null,
     },
     {
-      title: 'Early Grit: Cadet of the Year',
-      description: 'As the first Hispanic to earn \'Cadet of the Year\' in a 200+ cohort, I learned discipline young. National Junior Honor Society and 100+ hours of community service.',
+      title: 'Traveling: 30+ Countries and Counting',
+      description: '30+ countries— to understand how people think and live in different contexts. Street food in Hungary, museums in Italy, family traditions in Brazil. Every place challenges my assumptions and expands what I think is possible.',
       image: null,
     },
   ];

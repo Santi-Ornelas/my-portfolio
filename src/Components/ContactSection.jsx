@@ -1,7 +1,5 @@
-import React from 'react';
 import { MdAlternateEmail } from 'react-icons/md';
 import { BsGithub, BsLinkedin } from 'react-icons/bs';
-import { SiLeetcode } from 'react-icons/si';
 import ContactForm from './ContactForm';
 
 const contactMethods = [
@@ -23,20 +21,9 @@ const contactMethods = [
     value: '@Santi-Ornelas',
     href: 'https://www.github.com/Santi-Ornelas',
   },
-  {
-    icon: <SiLeetcode size={22} />,
-    label: 'LeetCode',
-    value: '@santi-ornelas',
-    href: 'https://leetcode.com/u/santi-ornelas/',
-  },
 ];
 
 const opportunities = [
-  {
-    emoji: '💻',
-    title: 'Freelance',
-    description: 'Full-stack development for your product or startup. From idea to deployed application.',
-  },
   {
     emoji: '🤝',
     title: 'Collaboration',
@@ -45,7 +32,7 @@ const opportunities = [
   {
     emoji: '📚',
     title: 'Mentorship & Learning',
-    description: 'Always looking to connect with experienced engineers. Always learning, always growing.',
+    description: 'Always looking to connect with experienced engineers and founders. Always learning, always growing.',
   },
 ];
 

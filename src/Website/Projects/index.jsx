@@ -2,11 +2,12 @@ import React from 'react';
 
 const projects = [
   {
-    name: 'MercadoIntel',
-    status: 'In Production',
-    role: 'Full-Stack Engineer & Data Analyst',
-    description: 'A data intelligence tool for MercadoLibre users to analyze pricing trends and review sentiment. Built with clean architecture and a focus on actionable product insights.',
-    tools: ['Python', 'Pandas', 'NumPy', 'TextBlob', 'NLTK', 'PostgreSQL', 'React', 'FastAPI'],
+    name: 'Pausa',
+    status: 'Live',
+    role: 'Founding Product & Growth Engineer',
+    description: 'Pausa is an app backed by Forbes 30u30 Founders that helps people take consciousness in the importance of breathing. I ideated and deployed 6 different systems to production including: User Analytics tab, AI Mood Tracker, and our internal analytics dashboard. My contributions 2x active users and increased downloads by 600%'
+    , ///add link to pausapp.com
+    tools: ['TypeScript', 'Node.js', 'Express', 'Next.js', 'PostgreSQL', 'REST APIs'],
   },
   {
     name: 'Private Health Web Solutions',
@@ -14,13 +15,6 @@ const projects = [
     role: 'Founder & Full-Stack Engineer',
     description: 'Custom website platform for private-sector doctors in Mexico. Focused on security, privacy, and modern responsive design. Scalable to a network of 100+ medical professionals.',
     tools: ['React', 'Tailwind CSS', 'PostgreSQL', 'Vercel', 'FastAPI'],
-  },
-  {
-    name: 'Project Dismantle',
-    status: 'Live',
-    role: 'Full-Stack Engineer',
-    description: 'This portfolio site — built from scratch to showcase my full-stack journey. Custom backend for email contact, performant React frontend, and clean architecture.',
-    tools: ['React', 'Tailwind', 'Vercel', 'Node.js', 'Express'],
   },
 ];
 
