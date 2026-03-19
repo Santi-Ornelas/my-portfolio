@@ -1,20 +1,24 @@
 export const personalData = {
   name: "Santiago Ornelas",
-  designation: "ex-Strategy Consultant turning into Full-Stack Developer",
+  designation: "ex-Strategy Consultant with Software Engineering experience turning into Founder ",
   github: "https://www.github.com/Santi-Ornelas",
   linkedIn: "https://www.linkedin.com/in/santiago-ornelas/",
   leetcode: "https://leetcode.com/u/santi-ornelas/",
   resume: "/resume.pdf",
   profile: "/profile.webp",
-  description: `I walked away from a fast-track career in strategy consulting to chase something deeper — the urge to build.
+  description: `I spent most of my life chasing validation from people who didn't see me. It took burning out at a top consulting firm, teaching myself to code in six months, and confronting my own mental health to realize I wasn't broken—I was just building the wrong thing.
 
-For years, I believed my path was clear: climb the corporate ladder, become a leading voice in Latin America's financial sector, and drive impact through deals and boardroom strategy. That was the “dream.”
+I graduated high school with a 2.0 GPA. Bullied in military school, isolated in Mexico, starting over in Canada. I spent years convinced I had something to prove. So I did what insecure smart kids do: I chased prestige.
 
-But something inside kept pulling me elsewhere.
+I aced the admissions test to Tec de Monterrey. Got into UC Berkeley's International Excellence Program (20 students selected nationwide). Passed CFA Level I in the top 10% globally. Landed at Oliver Wyman, where I became a top performer by month one and generated over $500K in proposals by month five.
 
-Beneath the accolades and acceleration, I heard a quieter voice — one that craved creation over convention. I realized I wasn’t meant to advise from the sidelines. I was meant to build, to solve real problems, and to lead from the front lines of innovation.
+Everyone called me a genius. My family was proud. I thought I'd finally made it. But I was completely disconnected from the work.
 
-So I made the leap.
+By month ten, I realized I was good at the job but didn't care about it. I was performing for other people—building a life that looked impressive but felt hollow. So I made a decision that terrified everyone around me: I quit. No backup plan, no safety net. Just a commitment to stop performing and start building.
 
-Today, I’m forging a new path in full-stack development, blending business acuity with technical execution. I’m not here to dip my toes in. I’m here to earn my place — through grit, purpose, and relentless discipline.`,
+I spent 2025 rebuilding from scratch. I confronted my mental health and neurodivergence — and started treating it seriously. I taught myself to code and joined a health tech startup as an unpaid intern. Three months later, they hired me as Founding Engineer. I shipped six production systems serving over 2,000 users and contributed to 300% app growth.
+
+I learned I don't want to be a full-time engineer or consultant. I want to build at the intersection of technology and business, where strategy meets execution.
+
+Today, I'm looking for my next role — something that lets me combine strategy, execution, and technology while I continue building toward what's next. I'm done chasing validation and building for approval. I'm focused on work that matters, on learning from the right people, and on becoming the person I was always supposed to be—not because I have it all figured out, but because I finally stopped waiting for permission to start.`,
 };

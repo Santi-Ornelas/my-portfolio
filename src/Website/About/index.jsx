@@ -1,30 +1,73 @@
-import React from "react";
+import React from 'react';
+import Marquee from 'react-fast-marquee';
 
-const About = ({ personalData }) => {
+const About = ({ personalData, skillsData }) => {
   return (
-    <section id="about" className="my-12 lg:my-16 relative w-full" data-aos="fade-up">
-      <div className="hidden lg:flex flex-col items-center absolute top-16 -right-8">
-        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">ABOUT ME</span>
-        <span className="h-36 w-[2px] bg-[#1a1443]"></span>
+    <section id="about" className="w-full" data-aos="fade-up">
+
+      {/* Section Header */}
+      <div className="text-center mb-12">
+        <p className="section-eyebrow">Get to know me</p>
+        <h2 className="section-heading">About Me</h2>
+        <div className="section-divider" />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-        <div className="order-2 lg:order-1">
-          <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">Who I am?</p>
-          <p className="text-gray-200 text-sm max-w-prose whitespace-pre-line">
-            {personalData.description}
+      {/* Bio + Photo */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+
+        {/* Bio text */}
+        <div data-aos="fade-right">
+          <div className="space-y-4">
+            {personalData.description.split('\n\n').map((paragraph, i) => (
+              <p key={i} className="dark:text-slate-300 text-slate-700 leading-relaxed text-sm md:text-base">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* Profile photo placeholder */}
+        <div className="flex justify-center" data-aos="fade-left">
+          <div className="relative">
+            {/* Glow ring */}
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600
+              rounded-2xl blur-2xl opacity-25 scale-110 pointer-events-none" />
+            <img
+              src={personalData.profile}
+              alt={personalData.name}
+              className="relative rounded-2xl w-64 h-80 object-cover object-top
+                dark:border border dark:border-slate-700/50 border-slate-200
+                hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Skills Marquee */}
+      {skillsData && (
+        <div data-aos="fade-up" data-aos-delay="200">
+          <p className="text-center dark:text-slate-400 text-slate-500 text-xs uppercase tracking-widest mb-6">
+            Technologies &amp; Tools
           </p>
+          <Marquee gradient={false} speed={60} pauseOnHover={true}>
+            {skillsData.map(skill => (
+              <div
+                key={skill.name}
+                className="mx-3 flex flex-col items-center gap-2 px-5 py-4 rounded-xl
+                  dark:border border dark:border-slate-700/50 border-slate-200
+                  dark:bg-[#0e0c29] bg-white
+                  dark:hover:border-blue-500/50 hover:border-blue-400/50
+                  dark:hover:bg-blue-500/5 hover:bg-blue-50
+                  transition-all duration-300 min-w-[100px]"
+              >
+                <img src={skill.icon} alt={skill.name} className="h-8 w-8" loading="lazy" />
+                <span className="text-xs dark:text-slate-400 text-slate-600 font-medium">{skill.name}</span>
+              </div>
+            ))}
+          </Marquee>
         </div>
+      )}
 
-        <div className="flex justify-center order-1 lg:order-2">
-          <img
-            src={personalData.profile}
-            alt="Profile"
-            loading="lazy"
-            className="rounded-lg grayscale hover:grayscale-0 hover:scale-110 transition-all duration-1000 cursor-pointer w-60 md:w-72 h-85 object-cover"
-          />
-        </div>
-      </div>
     </section>
   );
 };

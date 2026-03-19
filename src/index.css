@@ -1,10 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 🔒 Prevent horizontal overflow */
 html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  background-color: #0d1224;
+  color: #f1f5f9;
+}
+
+html.light {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent;
+  }
+
+  .card-base {
+    @apply rounded-2xl border border-slate-700/50 bg-[#0e0c29] transition-all duration-300;
+  }
+
+  .section-eyebrow {
+    @apply text-blue-400 text-sm font-medium uppercase tracking-widest mb-2;
+  }
+
+  .section-divider {
+    @apply h-1 w-20 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full mt-4;
+  }
 }
