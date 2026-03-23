@@ -1,5 +1,4 @@
 import { BsGithub, BsLinkedin } from 'react-icons/bs';
-import { SiLeetcode } from 'react-icons/si';
 import { RiContactsFill } from 'react-icons/ri';
 import { MdDownload } from 'react-icons/md';
 
@@ -28,7 +27,7 @@ const Hero = ({ personalData }) => {
             <h1 className="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold leading-tight dark:text-white text-slate-900">
               Hi, I'm{' '}
               <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-                Santiago Ornelas
+                Santi Ornelas
               </span>
             </h1>
             <p className="mt-4 text-base md:text-lg dark:text-slate-400 text-slate-600 leading-relaxed max-w-lg">
@@ -39,21 +38,13 @@ const Hero = ({ personalData }) => {
           {/* Stats row */}
           <div className="flex gap-8 py-5 border-t border-b dark:border-slate-700/50 border-slate-200">
             <div>
-              <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">3+</p>
+              <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">2+</p>
               <p className="text-xs dark:text-slate-400 text-slate-500 uppercase tracking-wider mt-0.5">Years Exp</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">3</p>
-              <p className="text-xs dark:text-slate-400 text-slate-500 uppercase tracking-wider mt-0.5">Projects</p>
-            </div>
+            </div>            
             <div>
               <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">2</p>
               <p className="text-xs dark:text-slate-400 text-slate-500 uppercase tracking-wider mt-0.5">Companies</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">150+</p>
-              <p className="text-xs dark:text-slate-400 text-slate-500 uppercase tracking-wider mt-0.5">Books Read</p>
-            </div>
+            </div>            
           </div>
 
           {/* Social links */}
@@ -65,10 +56,6 @@ const Hero = ({ personalData }) => {
             <a href={personalData.linkedIn} target="_blank" rel="noopener noreferrer"
               className="dark:text-slate-400 text-slate-500 dark:hover:text-blue-400 hover:text-blue-500 hover:scale-110 transition-all duration-200">
               <BsLinkedin size={24} />
-            </a>
-            <a href={personalData.leetcode} target="_blank" rel="noopener noreferrer"
-              className="dark:text-slate-400 text-slate-500 dark:hover:text-blue-400 hover:text-blue-500 hover:scale-110 transition-all duration-200">
-              <SiLeetcode size={24} />
             </a>
           </div>
 
@@ -114,14 +101,14 @@ const Hero = ({ personalData }) => {
               <code className="font-mono text-xs md:text-sm lg:text-[0.85rem] leading-6 block">
                 <div>
                   <span className="text-violet-400">const</span>
-                  <span className="dark:text-white text-slate-800 mx-2">coder</span>
+                  <span className="dark:text-white text-slate-800 mx-2">technologist</span>
                   <span className="text-violet-400">=</span>
                   <span className="dark:text-slate-400 text-slate-500 ml-2">{'{'}</span>
                 </div>
                 <div>
                   <span className="ml-4 lg:ml-8 dark:text-blue-300 text-blue-500">name</span>
                   <span className="dark:text-slate-400 text-slate-500">:</span>
-                  <span className="text-amber-400 ml-2">'Santiago Ornelas'</span>
+                  <span className="text-amber-400 ml-2">'Santi Ornelas'</span>
                   <span className="dark:text-slate-400 text-slate-500">,</span>
                 </div>
                 <div className="ml-4 lg:ml-8">
@@ -129,11 +116,11 @@ const Hero = ({ personalData }) => {
                   <span className="dark:text-slate-400 text-slate-500">: [</span>
                   <span className="text-amber-400">'React'</span>
                   <span className="dark:text-slate-400 text-slate-500">, </span>
-                  <span className="text-amber-400">'Tailwind'</span>
+                  <span className="text-amber-400">'Node.js'</span>
                   <span className="dark:text-slate-400 text-slate-500">, </span>
                   <span className="text-amber-400">'Python'</span>
                   <span className="dark:text-slate-400 text-slate-500">, </span>
-                  <span className="text-amber-400">'SQL'</span>
+                  <span className="text-amber-400">'PostgreSQL'</span>
                   <span className="dark:text-slate-400 text-slate-500">],</span>
                 </div>
                 <div>
@@ -178,7 +165,7 @@ const Hero = ({ personalData }) => {
                   <span className="ml-12 lg:ml-24 text-blue-400">this.</span>
                   <span className="dark:text-white text-slate-700">skills.length</span>
                   <span className="text-amber-400 mx-1">=</span>
-                  <span className="text-orange-400">5</span>
+                  <span className="text-orange-400">4</span>
                 </div>
                 <div><span className="ml-8 lg:ml-16 dark:text-slate-400 text-slate-500">{');'}</span></div>
                 <div><span className="ml-4 lg:ml-8 dark:text-slate-400 text-slate-500">{'};'}</span></div>
