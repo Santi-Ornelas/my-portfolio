@@ -83,7 +83,7 @@ Qualified readers leave, or file me under the wrong role, before they reach the 
 
 > Status per section: **Keep** = stays mostly as is · **Rework** = same purpose, new content/design · **Cut** = removed · **New**
 
-| # | Section (v2) | v1 equivalent | Status | Job it does |
+| # | Page (v2) | v1 equivalent | Status | Job it does |
 |---|---|---|---|---|
 | 1 | Nav | Nav | Rework | Orientation + primary CTA |
 | 2 | Hero | Hero + section-preview cards | Rework | 10-second positioning |
@@ -105,7 +105,7 @@ Qualified readers leave, or file me under the wrong role, before they reach the 
 ### 6.1 Nav
 - Items: [[TBD: final labels, e.g. About · Experience · Work · Contact]]
 - Right side: theme toggle ([[TBD: keep?]]) + primary CTA: [[TBD: "Book a Call" → URL? or "Contact" → #contact]]
-- **Acceptance:** sticky; collapses to a menu on mobile; clicking an item smooth-scrolls to its section; the active section is highlighted.
+- **Acceptance:** See §7.1. Menu is the only navigation; every item routes to its own page.
 
 ### 6.2 Hero
 - **Remove:** `coder.js` code block · "Available for opportunities" badge · GitHub icon · "2+ Years / 2 Companies" stats ([[TBD: replace with stronger proof points or remove]]).
@@ -164,10 +164,38 @@ Qualified readers leave, or file me under the wrong role, before they reach the 
 
 ## 7. Design Principles (UI/UX)
 
-- **Direction:** [[TBD: 2–3 words, e.g. calm, editorial, confident]]. Away from v1's "dev terminal + gradient" look.
+- **Clean slate:** v2 is a **full redesign, not a reskin**. Do not reuse v1's layout, components, gradients, cards or visual patterns. Only the content carries over (where §6 says so). Away from v1's "dev terminal + gradient" look.
+- **Direction:** [[TBD: 2–3 words, e.g. calm, editorial, confident]]
 - **References:** [[TBD: 2–3 sites I like and why]]
 - **Color:** [[TBD: palette / light-first or dark-first]] · **Type:** [[TBD: font pairing]]
-- **Motion:** subtle only (fade/slide on scroll); respect `prefers-reduced-motion`.
+
+### 7.1 Navigation model: multi-page, not scroll
+- Every section in the nav is its **own route**. One section per page; no long scroll across sections.
+- **Routes** [[TBD: confirm labels/paths]]:
+  | Path | Page |
+  |---|---|
+  | `/` | Home (Hero) |
+  | `/about` | About |
+  | `/experience` | Experience |
+  | `/work` | Selected Work |
+  | `/beyond` | Beyond Work |
+  | `/contact` | Contact |
+- **Menu:** hamburger icon (3 lines) fixed in the **top-left corner**, on all screen sizes [[TBD: or inline links on desktop?]].
+  - Click → menu opens ([[TBD: full-screen overlay / side drawer]]); the icon turns into an **X** to close.
+  - It also closes on: selecting a link, pressing `Esc`, clicking outside the menu.
+  - The current page is highlighted in the menu.
+  - Accessible: `aria-expanded`, `aria-label="Open menu"/"Close menu"`, focus is kept inside the menu while it's open, focus returns to the icon when it closes.
+- Name/logo [[TBD: position]] links back to `/`.
+- **Flow between pages:** each page ends with a "Next →" link to the next page in nav order, so readers keep moving without opening the menu.
+- On every route change: scroll to top, update the page `<title>`.
+
+### 7.2 Home / Hero is the most important screen
+- It's the first impression and its only job is to make people want to keep browsing. Short, high-impact, nothing extra.
+- Content per §6.2 only: one-liner + operator value + ambition + max 2 CTAs (e.g. "About me →", "Resume").
+- Fits entirely in one viewport on desktop (1280×800) and mobile (390×844), with no scrolling.
+
+### 7.3 General rules
+- **Motion:** subtle only (page transitions, fade-ins); respect `prefers-reduced-motion`.
 - **Copy rules:** specific > generic; numbers only if true; no emojis as section icons [[TBD: confirm]]; no buzzwords ("passionate", "rockstar", "relentless").
 - **Responsive:** mobile-first; test at 390px, 768px and 1280px.
 - **Accessibility:** WCAG AA contrast, alt text on every image, keyboard-navigable.
@@ -177,13 +205,18 @@ Qualified readers leave, or file me under the wrong role, before they reach the 
 ## 8. Technical Requirements & Launch Checklist
 
 - **Stack:** keep the existing stack (it appears to be React + Tailwind, client-rendered). Claude Code: confirm from `package.json` before planning.
+- **Routing:** add client-side routing (e.g. React Router if not already present). Each page is its own component.
+- **Vercel rewrites:** add a `vercel.json` rewrite that sends every path to `index.html`, so opening or refreshing `/about` directly doesn't return a 404.
+- **404 page:** an unknown path shows a simple "Page not found" page with a link back to `/`.
 - **Content:** move all copy into one data file (e.g. `src/content.js`) so text changes don't touch components.
-- **SEO/sharing:** update `<title>`, meta description and the Open Graph image to match the new positioning: [[TBD: meta description]].
+- **SEO/sharing:** a unique `<title>` and meta description **per route**; site-wide Open Graph image matching the new positioning: [[TBD: meta descriptions]].
 - **Workflow:** one git branch per phase → Vercel preview URL → I review → merge to `main`.
 - **Before merging to `main`:**
   - [ ] 0 `[[TBD]]` / "placeholder" / "coming soon" strings in the UI
   - [ ] Spell-check passed on all copy
   - [ ] All links and the resume download work
+  - [ ] Every route loads directly and on refresh (no 404s), on the Vercel preview URL
+  - [ ] Menu opens/closes by click, `Esc`, outside-click; works with keyboard only
   - [ ] Lighthouse mobile ≥ 90 (Performance, Accessibility, SEO)
   - [ ] Checked on a real phone
 
