@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Provisional palette (light-first, "calm editorial") until the design direction is decided. */
+:root {
+  --color-paper: #faf8f5;
+  --color-surface: #ffffff;
+  --color-ink: #1c1b19;
+  --color-muted: #5f5b54;
+  --color-line: #e4dfd7;
+  --color-accent: #2440b3;
+  --color-accent-hover: #1b3290;
+  --color-accent-ink: #ffffff;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Keep the page behind the open menu from scrolling. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

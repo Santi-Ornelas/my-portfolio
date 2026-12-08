@@ -1,31 +1,34 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: 'class',
-  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  content: ['./src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        brand: {
-          blue: '#3b82f6',
-          purple: '#8b5cf6',
-          indigo: '#6366f1',
-          'blue-light': '#60a5fa',
-          'purple-light': '#a78bfa',
-        },
-        surface: {
-          dark: '#0d1224',
-          card: '#0e0c29',
-          nav: '#0a0d23',
-          border: '#1b2c68',
-          'dark-2': '#0a0d37',
+        paper: 'var(--color-paper)',
+        surface: 'var(--color-surface)',
+        ink: 'var(--color-ink)',
+        muted: 'var(--color-muted)',
+        line: 'var(--color-line)',
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          hover: 'var(--color-accent-hover)',
+          ink: 'var(--color-accent-ink)',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+      },
+      keyframes: {
+        enter: {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        enter: 'enter 300ms ease-out both',
       },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-  ],
+  plugins: [],
 };
