@@ -12,10 +12,11 @@ Build source of truth: `docs/V2_SPEC.md` — update it at the end of every phase
 ## Commands
 - `npm start` — dev server on http://localhost:3000
 - `npm run build` — production build (also runs ESLint; must pass with no new warnings)
-- `npm run lint` — ESLint over `src/` (script added in P1)
+- `npm run lint` — ESLint over `src/`, 0 warnings allowed
+- Env vars: see `.env.example`; put local values in `.env.local` (gitignored)
 
 ## Folders
-Target layout; v1 code (`src/Website/`, `src/Components/`) is replaced during P3. Check the spec's phase status.
+macOS is case-insensitive but Vercel is not: keep folder names lowercase and match import paths exactly.
 - `src/content.js` — all copy, links and page metadata. Components never hard-code copy.
 - `src/pages/` — one component per route; composes components
 - `src/components/` — reusable UI; receives data via props
@@ -38,7 +39,7 @@ Target layout; v1 code (`src/Website/`, `src/Components/`) is replaced during P3
 
 ## Git rules
 - Never commit, merge or push to `main`. Santi merges via pull request.
-- One branch per stage/phase, created from the latest `main` (e.g. `v2/p1-cleanup`).
+- All v2 work happens on `v2-redesign`; it merges to `main` once, at the end.
 - Small conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`).
 - Each phase: build passes → commit → push → update `docs/V2_SPEC.md` → report → STOP for approval.
 
