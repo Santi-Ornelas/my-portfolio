@@ -3,7 +3,7 @@ import Button from './Button';
 import { sendContactMessage } from '../services/contact';
 
 const fieldClass =
-  'mt-2 w-full rounded-lg bg-surface px-4 py-3 text-ink ring-1 ring-inset ring-line transition-shadow focus:ring-2 focus:ring-accent';
+  'mt-2 w-full rounded-2xl bg-surface px-4 py-3 text-ink ring-1 ring-inset ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-ink';
 
 export default function ContactForm({ copy }) {
   const [status, setStatus] = useState('idle');
@@ -25,11 +25,11 @@ export default function ContactForm({ copy }) {
   const statusMessage = { sent: copy.success, error: copy.error }[status];
 
   return (
-    <form onSubmit={handleSubmit} className="grid max-w-xl gap-5">
+    <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
       {copy.fields.map(({ name, label, type, autoComplete, required, multiline }) => {
         const id = `contact-${name}`;
         return (
-          <div key={name}>
+          <div key={name} className={multiline || name === 'subject' ? 'sm:col-span-2' : ''}>
             <label htmlFor={id} className="text-sm font-medium">
               {label}
             </label>
@@ -42,8 +42,8 @@ export default function ContactForm({ copy }) {
         );
       })}
 
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={status === 'sending'}>
+      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+        <Button type="submit" variant="dark" arrow disabled={status === 'sending'}>
           {status === 'sending' ? copy.sending : copy.submit}
         </Button>
         <p role="status" className="text-sm text-muted">

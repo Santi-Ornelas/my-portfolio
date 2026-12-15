@@ -2,16 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens. Provisional palette (light-first, "calm editorial") until the design direction is decided. */
+/* Design tokens. Monochrome base with a warm bronze accent, inspired by Santi's reference site. */
 :root {
-  --color-paper: #faf8f5;
-  --color-surface: #ffffff;
-  --color-ink: #1c1b19;
-  --color-muted: #5f5b54;
-  --color-line: #e4dfd7;
-  --color-accent: #2440b3;
-  --color-accent-hover: #1b3290;
-  --color-accent-ink: #ffffff;
+  --color-paper: #ffffff;
+  --color-surface: #f3f3f1;
+  --color-ink: #0a0a0a;
+  --color-muted: #5e5e5e; /* body copy on paper, 6.4:1 */
+  --color-subtle: #8a8a8a; /* second tone in large headings only, 3.4:1 */
+  --color-line: #e5e5e3;
+  --color-glass: rgb(255 255 255 / 0.88); /* header background once scrolled */
+  --color-night: #050505;
+  --color-night-surface: #121212;
+  --color-night-muted: #9b9b9b; /* on night, 7.3:1 */
+  --color-night-line: #262626;
+  --color-night-glass: rgb(5 5 5 / 0.8);
+  --color-bronze: #c49a6c;
+  --header-height: 4.5rem;
 }
 
 @layer base {
@@ -20,17 +26,59 @@
     color: var(--color-ink);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply font-sans antialiased;
   }
 
+  /* Sticky header would otherwise cover the top of a section reached via #anchor. */
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+
+  /* currentColor keeps the focus ring visible on both light and dark sections. */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 
-  /* Keep the page behind the open menu from scrolling. */
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Warm, slowly drifting light in the hero — stands in for a photo until there is one. */
+  .hero-glow {
+    background:
+      radial-gradient(60% 55% at 78% 40%, rgb(196 154 108 / 0.55), transparent 70%),
+      radial-gradient(45% 40% at 20% 85%, rgb(120 98 76 / 0.45), transparent 70%),
+      radial-gradient(80% 70% at 50% 0%, rgb(60 60 58 / 0.6), transparent 70%),
+      var(--color-night);
+    background-size: 140% 140%;
+  }
+
+  /* Elements start hidden only when motion is allowed and JS has marked them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(6px);
+      transition:
+        opacity 700ms ease-out,
+        transform 700ms ease-out,
+        filter 700ms ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
   }
 }

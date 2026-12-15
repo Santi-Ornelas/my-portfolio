@@ -1,13 +1,17 @@
-export default function TimelineItem({ title, org, dates, impact }) {
+import Reveal from './Reveal';
+
+export default function TimelineItem({ title, org, dates, impact, size = 'large' }) {
+  const titleClass = size === 'large' ? 'font-display text-xl font-medium tracking-tight md:text-2xl' : 'font-medium';
+
   return (
-    <li className="grid gap-1 border-t border-line py-5 md:grid-cols-[11rem_1fr] md:gap-8">
-      <p className="text-sm text-muted md:pt-0.5">{dates}</p>
+    <Reveal as="li" className="grid gap-2 border-b border-line py-6 md:grid-cols-[1fr_auto] md:gap-10">
       <div>
-        <h3 className="font-medium">
-          {title} <span className="font-normal text-muted">· {org}</span>
+        <h3 className={titleClass}>
+          {title} <span className="text-subtle">· {org}</span>
         </h3>
-        {impact && <p className="mt-1 text-muted">{impact}</p>}
+        {impact && <p className="mt-2 max-w-xl text-muted">{impact}</p>}
       </div>
-    </li>
+      <p className="text-sm text-muted md:pt-1.5 md:text-right">{dates}</p>
+    </Reveal>
   );
 }

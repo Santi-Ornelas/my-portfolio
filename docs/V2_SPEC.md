@@ -3,86 +3,89 @@
 > The up-to-date description of what the finished v2 site will look like and how it is built.
 > Updated at the end of every phase so it always matches the code. Product decisions live in `docs/PRD.md`; this file describes the build.
 >
-> **Status:** first full visual built on `v2-redesign` (P1–P3 first pass), awaiting review · **Last updated:** 2026-12-08
+> **Status:** single-page redesign (inspired by perform.framer.website) built on `v2-redesign`, awaiting review · **Last updated:** 2026-12-15
 
 ---
 
-## 1. Sitemap & routes
+## 1. Sitemap & navigation
 
-| Path | Page | Purpose | Next → |
+One scrolling page at `/`. The top bar links to sections lower on the same page.
+
+| Anchor | Section | Purpose | Tone |
 |---|---|---|---|
-| `/` | Home | 10-second positioning (PRD §6.2, §7.2) | primary CTA → `/about` |
-| `/about` | About | Who / what / where in ≤ 3 paragraphs (§6.3) | `/experience` |
-| `/experience` | Experience | Roles with one impact line each + compact education (§6.4) | `/work` |
-| `/work` | Selected Work | ≤ 3 product case studies (§6.5) | `/beyond` |
-| `/beyond` | Beyond Work | 3–4 one-line interest tiles (§6.6) | `/contact` |
-| `/contact` | Contact | One obvious way to reach me (§6.7) | none ([[TBD: none / back to Home]]) |
-| `*` | Not Found | "Page not found" + button to `/` (§8) | — |
+| `#top` | Hero | 10-second positioning (PRD §6.2, §7.2) | dark |
+| `#about` | About + proof row | Who / what / where; 3 proof numbers (§6.3) | light |
+| `#experience` | Experience | Roles with one impact line + compact education (§6.4) | light |
+| `#work` | Selected Work | ≤ 3 case studies as stacking cards (§6.5) | light |
+| `#beyond` | Beyond Work | 4 one-line interest tiles (§6.6) | dark |
+| `#contact` | Contact | Channels + form (§6.7) | dark (warm glow) |
+| any other path | Not Found | "Page not found" + button to `/` | light |
 
-Labels and paths are [[TBD: confirm, PRD §7.1]]. The order of `pages` in `content.js` = menu order = "Next →" order = routes.
-
-Every route: own `<title>` + meta description (via `usePageMeta`), scroll to top on entry, loads directly and on refresh (`vercel.json` rewrite).
+- Nav links: About · Experience · Work · Beyond, plus a **Contact** pill on the right. Labels [[TBD: confirm]].
+- The section in the middle of the screen is marked as current in the nav (`aria-current`).
+- `vercel.json` rewrites every path to `index.html`; `App` shows the 404 page for anything other than `/`.
+- **Supersedes PRD §7.1** (multi-page with one route per section, see Decision log). PRD §7.1 and the §8 route checks still need updating in `docs/PRD.md`.
 
 ---
 
-## 2. Page specs
+## 2. Section specs
 
-All pages render inside `Layout`: sticky header (menu button top-left, name top-right → `/`), `<main>`, footer. Inner pages use `Page` (meta, `h1`, content, `NextPageLink`). All copy comes from `src/content.js`.
+All copy comes from `src/content.js`. Sections below the hero fade and un-blur into view on scroll (`Reveal`), unless the visitor prefers reduced motion.
 
-### Home `/` — built
-Vertically centred in one viewport (`100svh` minus header):
+### Header (fixed)
+Name · thin divider · nav links · Contact pill. Three looks, chosen by what is under it:
+- **clear** — transparent with white text over the hero
+- **light** — frosted white with dark text over white sections
+- **dark** — frosted black with white text over black sections and the footer
+
+Mobile (< 768 px): name + hamburger on the right; opens a full-screen black menu (native `<dialog>`; closes on link, `Esc`, X, or tap on empty space).
+
+### Hero `#top`
+Full-screen, near-black with a slowly drifting bronze glow (stands in for a photo, [[TBD: visual]]).
 1. Eyebrow: name
-2. `h1` headline — [[TBD]]
-3. One-liner — PRD §6.2 draft (confirm)
-4. Operator value — [[TBD]] · Ambition — [[TBD]]
-5. Buttons: primary [[TBD label]] → `/about` · secondary "Resume" (downloads `/resume.pdf` as `Santiago-Ornelas-Resume.pdf`)
-6. Not built: proof strip (optional, [[TBD]]) and visual ([[TBD]]).
+2. `h1` headline [[TBD]], words fade in one by one
+3. One-liner (Santi's edit of the PRD draft) · operator value [[TBD]] · ambition [[TBD]]
+4. Buttons: primary [[TBD label]] → `#about` (white pill + arrow badge) · "Resume" (glass pill, downloads PDF)
 
-### About `/about` — built
-`h1` · three paragraphs ([[TBD]] ×3) beside the photo (`/profile.webp`, 4:5 crop; below the text on mobile) · Next → Experience.
+### About `#about`
+Small "About" label → large statement (¶1 [[TBD]]) with ¶2–3 [[TBD]] below, photo on the right (4:5, rounded) → proof row: 3 numbers with labels under thin lines (300% · 2,000+ · Top 10%, from v1 copy; picks [[TBD]]).
 
-### Experience `/experience` — built
-`h1` · ordered list of `TimelineItem` (dates column | title · org + impact line) for 5 roles per PRD §6.4 (ARQ dates and all impact lines [[TBD]]) · `h2` Education with 3 compact entries (no GPAs) · Next → Work.
+### Experience `#experience`
+Large heading → rows separated by lines: **title** · org (grey), impact line below, dates on the right. 5 roles (ARQ dates + all impact lines [[TBD]]) → "Education" label → 3 compact rows.
 
-### Selected Work `/work` — built
-`h1` · 3 `CaseStudy` rows (left: title, role, status pill; right: Problem / What I did / Outcome):
-1. Pausa — actions and outcome from v1 copy; problem [[TBD]]
-2. PO case — all [[TBD]]
-3. Synthesis Intelligence — problem/action condensed from v1; status and outcome [[TBD]]
+### Selected Work `#work`
+Centered large heading → 3 cards. Each card: dark glow panel (number, status pill, title, role) + Problem / What I did (check list) / Outcome. On desktop the cards are sticky, so each slides over the previous one with a small offset.
 
-Not built: media and tech tags (PRD: [[TBD]]). Next → Beyond.
+### Beyond Work `#beyond`
+Black section, large heading, 2×2 tiles (1 column on mobile): Training, Reading, Football, Travel (from v1 copy; picks [[TBD]]).
 
-### Beyond Work `/beyond` — built
-`h1` · 2-column grid (1 on mobile) of 4 `InterestTile`s: Training, Reading, Football, Travel — lines condensed from v1 copy (picks [[TBD]]) · Next → Contact.
+### Contact `#contact`
+Warm-glow dark band, centered: "Let's connect" (v1 heading) · location line (v1, confirm) · buttons: Email me (white + arrow), LinkedIn (glass, new tab), Book a Call ([[TBD]], not a link) → white card with "Send a message" form (name, email, subject, message; inline status).
 
-### Contact `/contact` — built
-`h1` · `ContactLink` rows: Email (mailto), LinkedIn (new tab), Book a Call ([[TBD]], not a link) · location line (v1 wording, confirm) · `h2` "Send a message" + `ContactForm` (name, email, subject, message; inline status).
-
-### Not Found `*` — built
-`h1` "Page not found" + "Back to home" button.
-
-### Footer — built (provisional)
-`© {year} Santiago Ornelas` · LinkedIn · Email. Final content [[TBD]].
+### Footer
+Black: name + © year · "Sections" column (anchor links) · "Elsewhere" column (LinkedIn, Email, Resume). Final content [[TBD]].
 
 ---
 
 ## 3. Design system (tokens)
 
-CSS variables in `src/styles/index.css`, mapped to Tailwind names in `tailwind.config.js`. Components use only these names, never raw hex values.
-
-> **Provisional** ("calm, editorial", light-first) so there is something to react to. Replace once the design direction is decided.
+CSS variables in `src/styles/index.css`, mapped to Tailwind names in `tailwind.config.js`. Components use only these names (plus Tailwind's `white` with opacity on dark backgrounds).
 
 | Group | Token → value |
 |---|---|
-| Color | `paper` #faf8f5 (page bg) · `surface` #ffffff (tiles, inputs) · `ink` #1c1b19 (text) · `muted` #5f5b54 (secondary text, ≈ 6.4:1 on paper) · `line` #e4dfd7 (dividers) · `accent` #2440b3 (buttons, hover, focus, current page) · `accent-hover` #1b3290 · `accent-ink` #ffffff (text on accent) |
-| Theme | Light only. Theme toggle removed pending decision [[TBD]] |
-| Type | `font-display` Fraunces 400/500 (headings, names, large links) · `font-sans` Inter 400/500/600 (body). Loaded from Google Fonts with preconnect |
-| Type scale | h1 `text-4xl` → `md:text-6xl` (Home `md:text-7xl`) · h2 `text-2xl` → `md:text-3xl` · body `text-base`/`text-lg` · labels `text-xs uppercase tracking-widest` |
-| Spacing | Tailwind 4 px scale; page gutters `px-6 md:px-10`; page padding `py-16 md:py-24` |
-| Layout | content max width `max-w-5xl`; prose `max-w-prose`; header height `h-16` |
-| Breakpoints | Tailwind defaults (`sm` 640, `md` 768, `lg` 1024); check at 390 / 768 / 1280 |
-| Motion | `animate-enter`: fade + 8 px rise, 300 ms ease-out on page and menu entry; only under `motion-safe:` (none with reduced motion) |
-| Focus | global `:focus-visible` 2 px `accent` outline, 3 px offset |
+| Light | `paper` #ffffff · `surface` #f3f3f1 (inputs, light pills) · `ink` #0a0a0a · `muted` #5e5e5e (body, 6.4:1) · `subtle` #8a8a8a (labels, org names, large text only) · `line` #e5e5e3 · `glass` white 88% (header) |
+| Dark | `night` #050505 · `night-surface` #121212 (tiles) · `night-muted` #9b9b9b (7.3:1) · `night-line` #262626 · `night-glass` black 80% (header) |
+| Accent | `bronze` #c49a6c, used only inside the `.hero-glow` gradient (hero, case panels, contact) |
+| Type | `font-display` Manrope 500/600 (headings, numbers, nav name) · `font-sans` Inter 400/500/600 (body). Google Fonts `<link>` + preconnect |
+| Type scale | h1 `text-5xl`→`md:text-7xl` · section h2 `text-4xl`→`md:text-6xl` · statement `text-3xl`→`md:text-[2.75rem]` · numbers `text-5xl`→`md:text-6xl` · labels `text-sm uppercase tracking-[0.2em]` |
+| Tracking | `tracking-tightest` −0.045em on display text |
+| Radius | buttons full pill · cards `rounded-[2rem]` · inner panels `rounded-[1.5rem]` · tiles `rounded-[1.75rem]` |
+| Shadow | `shadow-card` soft 80 px drop for floating cards |
+| Spacing | Tailwind 4 px scale; gutters `px-6 md:px-10`; sections `py-24 md:py-36`; header `--header-height` 4.5rem (`h-header`, `pt-header`) |
+| Layout | `max-w-6xl` content width |
+| Breakpoints | Tailwind defaults; mobile menu below `md` (768); checked at 390 and 1440 |
+| Motion | `animate-word-in` (hero words, 800 ms blur-in, staggered 70 ms) · `animate-drift` (hero glow, 18 s loop) · `.reveal` (700 ms fade + 24 px rise + blur on scroll-in) · smooth anchor scrolling. All off under `prefers-reduced-motion` |
+| Focus | global `:focus-visible` 2 px outline in `currentColor` (works on light and dark) |
 
 ---
 
@@ -90,20 +93,19 @@ CSS variables in `src/styles/index.css`, mapped to Tailwind names in `tailwind.c
 
 | Component | Props | Job | Used in |
 |---|---|---|---|
-| `Layout` | `children` | Skip link, sticky header, menu state, `<main>`, Footer; scroll to top on route change | `App` |
-| `MenuButton` | `open`, `onClick` | Hamburger (3 bars) / X; `aria-expanded`, `aria-controls`, `aria-label` | `Layout`, `MenuOverlay` |
-| `MenuOverlay` | `open`, `onClose`, `pages`, `currentPath` | Full-screen native `<dialog>`; closes on link, `Esc`, click on empty space; `aria-current` on current page | `Layout` |
-| `Footer` | — (reads `footer` content) | Footer line + links | `Layout` |
-| `Page` | `meta`, `heading`, `next?`, `children` | Meta tags, `h1`, content, `NextPageLink` | all inner pages, NotFound |
-| `NextPageLink` | `to`, `label` | "Next → {label}" | `Page` |
-| `Button` | `to` \| `href` \| neither (→ `<button>`), `variant` (`primary`/`secondary`), `className`, rest | The only button/CTA style | Home, NotFound, ContactForm |
-| `TimelineItem` | `title`, `org`, `dates`, `impact?` | One role or education entry (`<li>`) | Experience |
-| `CaseStudy` | `title`, `role`, `status?`, `problem`, `actions[]`, `outcome`, `labels` | One case study | Work |
-| `InterestTile` | `title`, `line` | One interest (`<li>`) | Beyond |
-| `ContactLink` | `label`, `value`, `href?` | One contact channel; plain text when no `href` | Contact |
-| `ContactForm` | `copy` (labels, fields, messages) | Form + `role="status"` message; calls `sendContactMessage` | Contact |
+| `Header` | `overHero?`, `basePath?` (`''` home, `'/'` on 404) | Fixed top bar; picks clear/light/dark look; nav + CTA; mobile menu state | Home, NotFound |
+| `MenuButton` | `open`, `onClick` | Hamburger ↔ X with `aria-expanded`/`aria-controls`/`aria-label` | Header, MobileMenu |
+| `MobileMenu` | `open`, `onClose`, `items`, `activeId` | Full-screen `<dialog>` with section links | Header |
+| `Footer` | `basePath?` | Black footer with columns | Home, NotFound |
+| `Section` | `id`, `heading`, `tone` (`light`/`dark`), `align?` | Anchor, background, spacing, large `h2` | Experience, Work, Beyond |
+| `Reveal` | `as?`, `delay?`, `className?`, rest | Fade/blur-in on first scroll into view | most sections |
+| `Button` | `href?` (else `<button>`), `variant` (`light`/`dark`/`inverse`/`glass`), `arrow?`, rest | The only button style: pill, optional round arrow badge | Hero, Contact, ContactForm, NotFound |
+| `TimelineItem` | `title`, `org`, `dates`, `impact?`, `size?` | One experience/education row | Experience |
+| `CaseStudyCard` | `index`, `title`, `role`, `status?`, `problem`, `actions[]`, `outcome`, `labels` | One sticky case-study card | Work |
+| `InterestTile` | `title`, `line`, `delay?` | One dark interest tile | Beyond |
+| `ContactForm` | `copy` | Form + `role="status"` message; calls `sendContactMessage` | Contact |
 
-Hook: `usePageMeta({ title, description })` — sets `document.title` and the description tag.
+Hooks: `usePageMeta` (title + description) · `useInView(id, rootMargin)` (is the hero still visible) · `useActiveSection(ids)` (nav highlight) · `useDarkUnderHeader()` (is a `[data-tone="dark"]` element under the header).
 
 ---
 
@@ -115,28 +117,27 @@ docs/                PRD, this spec
 public/              served as-is: index.html, resume.pdf, profile.webp, icons, manifest
 src/
   index.js           mounts <App/>
-  App.jsx            router: one lazy route per entry in content.pages, plus 404
-  content.js         ALL copy, links and page metadata
-  pages/             Home, About, Experience, Work, Beyond, Contact, NotFound
+  App.jsx            '/' → Home, anything else → NotFound
+  content.js         ALL copy, links and metadata
+  pages/             Home (composes sections), NotFound
+  sections/          Hero, About, Experience, Work, Beyond, Contact
   components/        reusable UI (table above)
   services/          contact.js (EmailJS)
-  hooks/             usePageMeta.js
-  styles/index.css   Tailwind layers + design tokens
-tailwind.config.js   token names → CSS variables, fonts, enter animation
-vercel.json          SPA rewrite
+  hooks/             usePageMeta, useInView, useActiveSection, useDarkUnderHeader
+  styles/index.css   Tailwind layers, design tokens, .hero-glow, .reveal
+tailwind.config.js   token names, fonts, tracking, animations
+vercel.json          rewrite all paths to index.html (so unknown paths reach the 404 page)
 .env.example         names of required env vars
 ```
 
-### Routing
-- `BrowserRouter` → `Layout` → `Suspense` → `Routes`. Routes are generated from `content.pages`; each page is a `React.lazy` chunk (~1 kB each).
-- `App` passes each page `meta`, `heading` (= menu label) and `next` (the following entry in `pages`).
-- `vercel.json` rewrites every path to `/index.html`; Vercel serves real files first, so `/resume.pdf` and assets are unaffected.
+### Navigation
+Plain `<a href="#section">` links: no router and no JavaScript needed to move around. `scroll-margin-top` keeps section tops below the fixed header; smooth scrolling only when motion is allowed.
 
 ### Content layer
-`src/content.js` exports `site`, `pages`, `ui`, `home`, `about`, `experience`, `work`, `beyond`, `contact`, `footer`, `notFound`. Missing values use `TBD('…')`, which renders as visible `[[TBD: …]]`; find them with `grep -n "TBD(" src/content.js`.
+`src/content.js` exports `site`, `sections`, `nav`, `hero`, `proof`, `about`, `experience`, `work`, `beyond`, `contact`, `footer`, `notFound`. Missing values use `TBD('…')` and render as visible `[[TBD: …]]`; list them with `grep -n "TBD(" src/content.js`.
 
 ### Services
-`src/services/contact.js` → `sendContactMessage({ name, email, subject, message })`. Throws if env vars are missing or EmailJS fails; the form shows the error message and logs the details.
+`src/services/contact.js` → `sendContactMessage({ name, email, subject, message })`. Throws if env vars are missing or EmailJS fails; the form shows its error message.
 
 | Env var (Vercel: Preview + Production; locally `.env.local`) |
 |---|
@@ -144,11 +145,9 @@ vercel.json          SPA rewrite
 | `REACT_APP_EMAILJS_TEMPLATE_ID` |
 | `REACT_APP_EMAILJS_PUBLIC_KEY` |
 
-`REACT_APP_*` values are inlined into the bundle at build time: configuration, not secrets. Protect them by restricting allowed origins in the EmailJS dashboard.
-
 ### Dependencies
-Runtime: `react`, `react-dom`, `react-router-dom`, `@emailjs/browser`, `react-scripts`. Dev: `tailwindcss`, `postcss`, `autoprefixer`, `source-map-explorer`.
-Production build: JS 76 kB gzip main + ~1 kB per page (was 104 kB, one bundle); CSS 3.7 kB (was 11.4 kB).
+Runtime: `react`, `react-dom`, `@emailjs/browser`, `react-scripts`. Dev: `tailwindcss`, `postcss`, `autoprefixer`, `source-map-explorer`.
+Production build: JS 66.9 kB gzip (v1: 104 kB), CSS 4.8 kB (v1: 11.4 kB).
 
 ---
 
@@ -156,14 +155,13 @@ Production build: JS 76 kB gzip main + ~1 kB per page (was 104 kB, one bundle); 
 
 | Phase | Change | Why | Status |
 |---|---|---|---|
-| P1 | Removed 15 packages: `next`, `axios`, `framer-motion`, `lottie-react`, `@tailwindcss/typography`, `web-vitals`, 4× `@testing-library/*`, `webpack-bundle-analyzer`, `aos`, `react-fast-marquee`, `react-toastify`, `react-icons` | Unused or replaced (CSS animation, inline form status, text arrows) | ✅ |
-| P1 | Deleted CRA leftovers (`App.css`, `logo.svg`, `App.test.js`, `setupTests.js`, `reportWebVitals.js`), unused images (`blockfin-*`, tech logos, 3 public SVGs), `GlowCard` | Dead code | ✅ |
-| P1 | Fixed manifest name/colours; added `npm run lint` (0 warnings allowed); removed `test`/`eject` scripts | Audit | ✅ |
-| P1 | Skipped cleaning the v1 UI in place | Single merge at the end means v1 cleanup would never ship | ✅ decided |
-| P2 | All copy in `src/content.js`; v1 `data/` files and in-component copy removed | PRD §8 | ✅ |
-| P3 | Replaced v1 UI (`Website/*`, `Components/*`, `context/`) with `pages/` + `components/` | Clean-slate redesign (PRD §7) | ✅ first pass |
+| P1 | Removed 16 packages: `next`, `axios`, `framer-motion`, `lottie-react`, `@tailwindcss/typography`, `web-vitals`, 4× `@testing-library/*`, `webpack-bundle-analyzer`, `aos`, `react-fast-marquee`, `react-toastify`, `react-icons`, `react-router-dom` | Unused or replaced (CSS/IntersectionObserver animation, inline status, inline SVG icons, anchor navigation) | ✅ |
+| P1 | Deleted CRA leftovers, unused images, `GlowCard` | Dead code | ✅ |
+| P1 | Fixed manifest; added `npm run lint` (0 warnings); removed `test`/`eject` scripts | Audit | ✅ |
+| P2 | All copy in `src/content.js` | PRD §8 | ✅ |
+| P3 | Replaced v1 UI with `pages/` + `sections/` + `components/` | Clean-slate redesign (PRD §7) | ✅ |
 | P3 | EmailJS moved to `services/contact.js` with env vars | Credentials were hard-coded in a UI component | ✅ |
-| P3 | Fonts loaded via `<link>` + preconnect instead of CSS `@import` | Render-blocking | ✅ |
+| P3 | Multi-page routes → one scrolling page; removed router, `Layout`, `Page`, `NextPageLink`, `ContactLink`, per-route pages | Santi's UX decision (2026-12-15) | ✅ |
 | P4 | `GENERATE_SOURCEMAP=false` for production (Vercel env var) | 13 MB public source map | planned |
 
 ---
@@ -173,16 +171,18 @@ Production build: JS 76 kB gzip main + ~1 kB per page (was 104 kB, one bundle); 
 | Date | Decision | Reason | Who |
 |---|---|---|---|
 | 2026-12-07 | PRD merged to `main` (PR #5) before work started | PRD had only lived on `imperfect/perfect-website` | Santi |
-| 2026-12-07 | Keep CRA + Tailwind + React Router | PRD §8 "keep the existing stack" | PRD |
-| 2026-12-08 | All v2 work on one branch, `v2-redesign`, merged to `main` once at the end | Avoid a half-redesigned live site | Santi |
-| 2026-12-08 | Follow Claude's Stage 2 recommendations (single P3 merge, hide Book a Call until there's a link, cut marquee, remove listed deps) | — | Santi |
-| 2026-12-08 | Go straight to the new build for a first visual; P1–P3 first pass in one round | Santi wants a visual to iterate on | Santi |
-| 2026-12-08 | Provisional design: light-first, Fraunces + Inter, ink-blue accent, warm off-white | Placeholder until direction/palette/fonts are decided | Claude (provisional) |
-| 2026-12-08 | Hamburger top-left on all sizes, full-screen overlay; name top-right | PRD §7.1 default | Claude (provisional) |
-| 2026-12-08 | No theme toggle for now; contact form kept | Simplest first pass; both are open questions | Claude (provisional) |
-| 2026-12-08 | Native `<dialog>` for the menu | Built-in `Esc`, inert background, focus return; no library | Claude |
-| 2026-12-08 | `usePageMeta` hook instead of React 19 `<title>` hoisting | Hoisting would add a second `<title>` next to the static one in `index.html` | Claude |
-| 2026-12-08 | Reused v1 copy where the PRD keeps the section but final text is TBD (Pausa actions/outcome, Synthesis problem, Beyond tiles, location line) | Real content beats placeholders for a first visual; all flagged for review | Claude (review) |
+| 2026-12-07 | Keep CRA + Tailwind | PRD §8 "keep the existing stack" | PRD |
+| 2026-12-08 | All v2 work on `v2-redesign`, merged to `main` once at the end | Avoid a half-redesigned live site | Santi |
+| 2026-12-08 | Go straight to the new build for a first visual | Santi wants a visual to iterate on | Santi |
+| 2026-12-08 | Native `<dialog>` for the (mobile) menu | Built-in `Esc`, inert background, focus return; no library | Claude |
+| 2026-12-08 | `usePageMeta` hook instead of React 19 `<title>` hoisting | Avoids a second `<title>` next to the static one | Claude |
+| 2026-12-08 | Reuse v1 copy where final text is TBD (Pausa, Synthesis, Beyond, location) | Real content beats placeholders for a first visual; flagged for review | Claude (review) |
+| 2026-12-15 | **One scrolling page with a top nav bar** instead of a hamburger + one route per section | Santi prefers the perform.framer.website UX | Santi |
+| 2026-12-15 | **Look & feel from perform.framer.website**: monochrome, Manrope display type, tight tracking, pill buttons with arrow badge, stacking cards, black sections, blur-in motion | Santi likes its aesthetics and colors | Santi |
+| 2026-12-15 | Dark bronze-glow gradient instead of a hero photo | No photo of Santi for the hero yet; reference's stock photos aren't ours to use | Claude (provisional) |
+| 2026-12-15 | Mapping: proof row = stats row; Work = stacking cards; Beyond = black section; Contact = closing CTA band + form card | Creative merge of the reference's sections with PRD content | Claude (review) |
+| 2026-12-15 | Header switches between clear / light / dark depending on what's under it | Keeps nav readable over both white and black sections | Claude |
+| 2026-12-15 | Removed `react-router-dom`; any non-`/` path shows the 404 | Router was only needed for multiple routes | Claude |
 
 ---
 
@@ -190,19 +190,18 @@ Production build: JS 76 kB gzip main + ~1 kB per page (was 104 kB, one bundle); 
 
 | Item | Blocks |
 |---|---|
-| Design direction, references, palette, light/dark-first, fonts (PRD §7) | final P3 look |
-| Menu: hamburger on desktop or inline links; overlay or drawer; name position (§7.1) | Layout |
-| Theme toggle keep? (§6.1) | Layout |
-| Primary CTA label + Book a Call link (§6.1, §6.2, §10 Q5) | Home, Contact |
-| Route labels/paths confirmation (§7.1) | all |
-| Hero: headline, operator value, ambition, proof strip, visual; confirm one-liner draft (§6.2) | Home |
+| Update PRD §7.1 and §8 (routes, "Next →", per-route titles) to the single-page model | PRD consistency |
+| Hero visual: photo of Santi, or keep the glow (§6.2) | Hero |
+| Nav labels and Contact CTA wording; Book a Call link (§6.1, §10 Q5) | Header, Contact |
+| Hero: headline, operator value, ambition, primary CTA; confirm one-liner (§6.2) | Hero |
+| Proof row: which 3 numbers (§6.2 proof strip) | About |
 | About ¶1–3, word limit, photo (§6.3) | About |
 | ARQ dates, 5 impact lines, intern merges, GPAs (§6.4) | Experience |
-| Work: Pausa problem + which systems, PO case (NDA?), Synthesis status + outcome, media, tags (§6.5) | Work |
+| Work: Pausa problem + systems, PO case (NDA?), Synthesis status + outcome, media, tags (§6.5) | Work |
 | Beyond: final tile picks and lines (§6.6) | Beyond |
-| Contact: form keep?, location wording, last page "Next →" (§6.7) | Contact |
-| Footer content (§6.8) | Layout |
-| Meta descriptions per route (6), OG image, static meta in `index.html` (§8) | P4 |
+| Contact: keep form?, location wording, "Let's connect" heading (§6.7) | Contact |
+| Footer content (§6.8) | Footer |
+| Site meta description, OG image, static meta in `index.html` (§8) | P4 |
 | Analytics: Vercel Analytics or none (§4) | P4 |
 | Updated resume PDF (§6.2) | launch |
 | Personality adjectives, target role, "risk-averse" (§3, §10) | copy |
@@ -219,6 +218,6 @@ Production build: JS 76 kB gzip main + ~1 kB per page (was 104 kB, one bundle); 
 | Stage 2 / P0 — Plan, spec, `CLAUDE.md` | ✅ |
 | P1 — Cleanup (deps, dead files) | ✅ |
 | P2 — Content layer | ✅ structure · 🔄 copy (TBDs) |
-| P3 — New design | 🔄 first full pass, awaiting review |
+| P3 — New design | 🔄 single-page redesign built, awaiting review |
 | P4 — Polish | ⏳ |
 | P5 / Stage 4 — Release | ⏳ |

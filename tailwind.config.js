@@ -8,25 +8,44 @@ module.exports = {
         surface: 'var(--color-surface)',
         ink: 'var(--color-ink)',
         muted: 'var(--color-muted)',
+        subtle: 'var(--color-subtle)',
         line: 'var(--color-line)',
-        accent: {
-          DEFAULT: 'var(--color-accent)',
-          hover: 'var(--color-accent-hover)',
-          ink: 'var(--color-accent-ink)',
+        glass: 'var(--color-glass)',
+        bronze: 'var(--color-bronze)',
+        night: {
+          DEFAULT: 'var(--color-night)',
+          surface: 'var(--color-night-surface)',
+          muted: 'var(--color-night-muted)',
+          line: 'var(--color-night-line)',
+          glass: 'var(--color-night-glass)',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      letterSpacing: {
+        tightest: '-0.045em',
+      },
+      spacing: {
+        header: 'var(--header-height)',
+      },
+      boxShadow: {
+        card: '0 30px 80px -30px rgb(0 0 0 / 0.25)',
       },
       keyframes: {
-        enter: {
-          from: { opacity: '0', transform: 'translateY(8px)' },
-          to: { opacity: '1', transform: 'none' },
+        'word-in': {
+          from: { opacity: '0', filter: 'blur(10px)', transform: 'translateY(0.25em)' },
+          to: { opacity: '1', filter: 'blur(0)', transform: 'none' },
+        },
+        drift: {
+          '0%, 100%': { backgroundPosition: '0% 0%' },
+          '50%': { backgroundPosition: '100% 60%' },
         },
       },
       animation: {
-        enter: 'enter 300ms ease-out both',
+        'word-in': 'word-in 800ms ease-out both',
+        drift: 'drift 18s ease-in-out infinite',
       },
     },
   },

@@ -1,4 +1,4 @@
-// Single source of all copy, links and page metadata.
+// Single source of all copy, links and metadata.
 // Anything not yet provided stays a visible "[[TBD: …]]" string (see docs/V2_SPEC.md §8).
 
 const TBD = (what) => `[[TBD: ${what}]]`;
@@ -9,48 +9,54 @@ export const site = {
   linkedIn: 'https://www.linkedin.com/in/santiago-ornelas/',
   resume: '/resume.pdf',
   resumeFileName: 'Santiago-Ornelas-Resume.pdf',
+  meta: { title: 'Santiago Ornelas', description: TBD('site meta description') },
 };
 
-// Order here = menu order = "Next →" order.
-export const pages = [
-  { key: 'home', path: '/', label: 'Home', meta: { title: site.name, description: TBD('Home meta description') } },
-  { key: 'about', path: '/about', label: 'About', meta: { title: `About · ${site.name}`, description: TBD('About meta description') } },
-  { key: 'experience', path: '/experience', label: 'Experience', meta: { title: `Experience · ${site.name}`, description: TBD('Experience meta description') } },
-  { key: 'work', path: '/work', label: 'Selected Work', meta: { title: `Selected Work · ${site.name}`, description: TBD('Work meta description') } },
-  { key: 'beyond', path: '/beyond', label: 'Beyond Work', meta: { title: `Beyond Work · ${site.name}`, description: TBD('Beyond meta description') } },
-  { key: 'contact', path: '/contact', label: 'Contact', meta: { title: `Contact · ${site.name}`, description: TBD('Contact meta description') } },
+// Order here = nav order = order on the page. `id` is the section anchor (#about).
+export const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
+  { id: 'beyond', label: 'Beyond' },
 ];
 
-export const ui = {
+export const nav = {
+  cta: { label: 'Contact', href: '#contact' },
+  label: 'Primary',
   skipLink: 'Skip to content',
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
   menuLabel: 'Site menu',
-  next: 'Next',
 };
 
-export const home = {
+export const hero = {
   eyebrow: site.name,
   headline: TBD('headline, e.g. name + role'),
-  // PRD §6.2 draft — confirm before launch.
+  // PRD §6.2 draft, edited by Santi — confirm before launch.
   oneLiner:
-    'Left management consulting as a top performer to build in tech. In ~18 months, went from backend intern at a health-tech startup to launching crypto products at ARQ (backed by YC, Sequoia and Founders Fund).',
+    'Started my career in Consulting where I was labelled as top performing. In ~12 months, went from unpaid backend intern at a health-tech startup to launching products at ARQ (backed by YC, Sequoia and Founders Fund).',
   operatorValue: TBD('operator value, 1 line'),
   ambition: TBD('ambition, 1 line'),
-  primaryCta: { label: TBD('primary CTA'), to: '/about' },
+  primaryCta: { label: TBD('primary CTA'), href: '#about' },
   resumeCta: 'Resume',
 };
 
+// Numbers taken from v1 copy; which proof points to show is TBD (PRD §6.2).
+export const proof = [
+  { value: '300%', label: 'App growth at Pausa' },
+  { value: '2,000+', label: 'Active users at Pausa' },
+  { value: 'Top 10%', label: 'CFA Level I, globally' },
+];
+
 export const about = {
-  paragraphs: [
-    TBD('¶1 Who I am'),
-    TBD("¶2 What I've done"),
-    TBD("¶3 Where I'm heading"),
-  ],
+  heading: 'About',
+  lead: TBD('¶1 Who I am'),
+  paragraphs: [TBD("¶2 What I've done"), TBD("¶3 Where I'm heading")],
   photo: { src: '/profile.webp', alt: 'Portrait of Santiago Ornelas' },
 };
 
 export const experience = {
+  heading: 'Experience',
   roles: [
     { title: 'Product Owner', org: 'ARQ', dates: TBD('dates'), impact: TBD('impact line, ≤ 20 words') },
     { title: 'Founding Engineer', org: 'Pausa', dates: 'Sept 2025 – Feb 2026', impact: TBD('impact line, ≤ 20 words') },
@@ -67,6 +73,7 @@ export const experience = {
 };
 
 export const work = {
+  heading: 'Selected Work',
   labels: { problem: 'Problem', actions: 'What I did', outcome: 'Outcome' },
   cases: [
     {
@@ -104,6 +111,7 @@ export const work = {
 
 // Tile picks and wording are condensed from v1 copy; final picks are TBD (PRD §6.6).
 export const beyond = {
+  heading: 'Beyond Work',
   tiles: [
     { title: 'Training', line: "365 lb squat. 245 lb bench. Thousands of hours of showing up when I didn't feel like it." },
     { title: 'Reading', line: 'I read obsessively: finance, neuroscience, philosophy, history, politics.' },
@@ -113,13 +121,14 @@ export const beyond = {
 };
 
 export const contact = {
-  channels: [
-    { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-    { label: 'LinkedIn', value: '/in/santiago-ornelas', href: site.linkedIn },
-    { label: 'Book a Call', value: TBD('Book a Call link'), href: null },
-  ],
+  heading: "Let's connect", // v1 heading
   // v1 wording — confirm (PRD §6.7).
   location: 'Based in Mexico City (CST). Open to remote opportunities worldwide.',
+  channels: [
+    { label: 'Email me', href: `mailto:${site.email}` },
+    { label: 'LinkedIn', href: site.linkedIn },
+    { label: TBD('Book a Call link'), href: null },
+  ],
   form: {
     heading: 'Send a message',
     fields: [
@@ -136,11 +145,14 @@ export const contact = {
 };
 
 export const footer = {
-  text: `© ${new Date().getFullYear()} ${site.name}`,
+  sectionsHeading: 'Sections',
+  linksHeading: 'Elsewhere',
   links: [
     { label: 'LinkedIn', href: site.linkedIn },
     { label: 'Email', href: `mailto:${site.email}` },
+    { label: 'Resume', href: site.resume },
   ],
+  copyright: `© ${new Date().getFullYear()} ${site.name}`,
 };
 
 export const notFound = {

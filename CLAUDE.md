@@ -6,7 +6,7 @@ Build source of truth: `docs/V2_SPEC.md` — update it at the end of every phase
 ## Stack
 - React 19, Create React App (`react-scripts` 5), client-rendered
 - Tailwind CSS 3 (tokens as CSS variables in `src/styles/index.css`, mapped in `tailwind.config.js`)
-- React Router 7 (multi-page, lazy-loaded routes); Vercel hosting with SPA rewrite in `vercel.json`
+- One scrolling page with #anchor navigation (no router); any other path renders the 404. Vercel rewrite in `vercel.json`
 - EmailJS for the contact form (via `src/services/contact.js`)
 
 ## Commands
@@ -18,7 +18,8 @@ Build source of truth: `docs/V2_SPEC.md` — update it at the end of every phase
 ## Folders
 macOS is case-insensitive but Vercel is not: keep folder names lowercase and match import paths exactly.
 - `src/content.js` — all copy, links and page metadata. Components never hard-code copy.
-- `src/pages/` — one component per route; composes components
+- `src/pages/` — `Home` (composes sections) and `NotFound`
+- `src/sections/` — one component per page section (Hero, About, …); composes components
 - `src/components/` — reusable UI; receives data via props
 - `src/services/` — one module per external integration; one clear function, error handling, config from env vars
 - `src/hooks/` — small shared hooks
@@ -28,8 +29,9 @@ macOS is case-insensitive but Vercel is not: keep folder names lowercase and mat
 - One component = one job; short files; clear names (`CaseStudyCard`, not `Card2`).
 - No dead code, commented-out blocks, unused imports or dependencies. Delete, don't hide.
 - Markup or logic used twice → extract it. Styles come from tokens, never raw hex values.
-- Lazy-load routes; size and compress images; avoid needless state and effects.
+- Size and compress images, lazy-load below-the-fold images; avoid needless state and effects.
 - Accessible: semantic HTML, keyboard navigation, visible focus, WCAG AA contrast, `prefers-reduced-motion`.
+- Animations only via `motion-safe:` utilities or the `.reveal` class, so reduced-motion users get none.
 - No secrets in client code. `REACT_APP_*` vars are public at build time.
 - Comments explain *why*, never *what*.
 
