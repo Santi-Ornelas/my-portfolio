@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-// True while any [data-tone="dark"] element sits under the fixed header strip,
-// so the header can switch to its dark style over black sections.
+// True while a [data-tone="dark"] element is the one starting right below the fixed header,
+// so the header takes on the look of the section the visitor is entering.
 export default function useDarkUnderHeader(headerHeight = 72) {
   const [dark, setDark] = useState(false);
 
@@ -12,7 +12,8 @@ export default function useDarkUnderHeader(headerHeight = 72) {
     const underHeader = new Set();
     let observer;
 
-    // The observed band is the top `headerHeight` px of the viewport; rebuild it when the viewport changes.
+    // Watch a 1px line just below the header (not the strip behind it): after an #anchor jump the section
+    // lands exactly at the header line, and the strip behind the header still shows the previous section.
     const observe = () => {
       observer?.disconnect();
       underHeader.clear();
@@ -21,7 +22,7 @@ export default function useDarkUnderHeader(headerHeight = 72) {
           entries.forEach((entry) => (entry.isIntersecting ? underHeader.add(entry.target) : underHeader.delete(entry.target)));
           setDark(underHeader.size > 0);
         },
-        { rootMargin: `0px 0px -${window.innerHeight - headerHeight}px 0px` }
+        { rootMargin: `-${headerHeight + 1}px 0px -${window.innerHeight - headerHeight - 2}px 0px` }
       );
       elements.forEach((element) => observer.observe(element));
     };
