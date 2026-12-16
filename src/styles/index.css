@@ -17,6 +17,7 @@
   --color-night-line: #262626;
   --color-night-glass: rgb(5 5 5 / 0.8);
   --color-bronze: #c49a6c;
+  --color-bronze-soft: rgb(196 154 108 / 0.16); /* fill behind the highlighted nav item */
   --header-height: 4.5rem;
 }
 

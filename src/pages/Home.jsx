@@ -5,6 +5,7 @@ import About from '../sections/About';
 import Experience from '../sections/Experience';
 import Work from '../sections/Work';
 import Beyond from '../sections/Beyond';
+import Marathon from '../sections/Marathon';
 import Contact from '../sections/Contact';
 import usePageMeta from '../hooks/usePageMeta';
 import { site } from '../content';
@@ -21,6 +22,7 @@ export default function Home() {
         <Experience />
         <Work />
         <Beyond />
+        <Marathon />
         <Contact />
       </main>
       <Footer />

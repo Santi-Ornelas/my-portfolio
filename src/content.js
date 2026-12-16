@@ -18,6 +18,7 @@ export const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'beyond', label: 'Beyond' },
+  { id: 'marathon', label: 'Sydney Marathon Mission', highlight: true },
 ];
 
 export const nav = {
@@ -31,7 +32,7 @@ export const nav = {
 
 export const hero = {
   eyebrow: site.name,
-  headline: TBD('headline, e.g. name + role'),
+  headline: TBD('Santi'),
   // PRD §6.2 draft, edited by Santi — confirm before launch.
   oneLiner:
     'Started my career in Consulting where I was labelled as top performing. In ~12 months, went from unpaid backend intern at a health-tech startup to launching products at ARQ (backed by YC, Sequoia and Founders Fund).',
@@ -118,6 +119,24 @@ export const beyond = {
     { title: 'Football', line: "Die-hard FC Barcelona fan. Pedri's my current favorite." },
     { title: 'Travel', line: '30+ countries, to understand how people think and live in different contexts.' },
   ],
+};
+
+export const marathon = {
+  heading: 'Sydney Marathon Mission',
+  missionHeading: 'The mission',
+  mission: [TBD('why you are running the Sydney Marathon, 1–2 short paragraphs')],
+  foundationHeading: 'The foundation',
+  foundation: {
+    name: TBD('foundation name'),
+    description: TBD('what the foundation does and why it matters to you, 1–2 sentences'),
+    link: { label: TBD('foundation website label'), href: null }, // TBD: foundation website URL
+  },
+  facts: [
+    { label: 'Race', value: TBD('race date') },
+    { label: 'Distance', value: '42.2 km' },
+    { label: 'Goal', value: TBD('fundraising goal') },
+  ],
+  donate: { label: TBD('donate button label, e.g. Support the mission'), href: null }, // TBD: fundraising page URL
 };
 
 export const contact = {

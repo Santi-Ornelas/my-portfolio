@@ -14,6 +14,10 @@ const headerStyles = {
   dark: 'border-night-line bg-night-glass text-white backdrop-blur-md',
   light: 'border-line bg-glass text-ink backdrop-blur-md',
 };
+const linkStyles = {
+  plain: 'opacity-70 hover:opacity-100 aria-[current=true]:opacity-100',
+  highlight: 'inline-flex items-center gap-2 rounded-full bg-bronze-soft px-3.5 py-1.5 ring-1 ring-inset ring-bronze',
+};
 const ctaStyles = {
   clear: 'bg-white/15 text-white backdrop-blur hover:bg-white/25',
   dark: 'bg-white text-ink hover:bg-white/90',
@@ -47,17 +51,18 @@ export default function Header({ overHero = false, basePath = '' }) {
         <a href={`${basePath}#top`} className="font-display text-lg font-semibold tracking-tight">
           {site.name}
         </a>
-        <span aria-hidden="true" className="hidden h-5 w-px bg-current opacity-25 md:block" />
+        <span aria-hidden="true" className="hidden h-5 w-px bg-current opacity-25 lg:block" />
 
-        <nav aria-label={nav.label} className="hidden md:block">
-          <ul className="flex gap-7 text-[15px]">
+        <nav aria-label={nav.label} className="hidden lg:block">
+          <ul className="flex items-center gap-6 text-[15px] xl:gap-7">
             {links.map((link) => (
               <li key={link.id}>
                 <a
                   href={link.href}
                   aria-current={link.id === activeId ? 'true' : undefined}
-                  className="opacity-70 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100"
+                  className={`transition-opacity ${link.highlight ? linkStyles.highlight : linkStyles.plain}`}
                 >
+                  {link.highlight && <span aria-hidden="true" className="size-1.5 rounded-full bg-bronze" />}
                   {link.label}
                 </a>
               </li>
@@ -68,11 +73,11 @@ export default function Header({ overHero = false, basePath = '' }) {
         <div className="ml-auto flex items-center">
           <a
             href={ctaHref}
-            className={`hidden rounded-full px-5 py-2.5 text-sm font-medium transition-colors md:inline-flex ${ctaStyles[theme]}`}
+            className={`hidden rounded-full px-5 py-2.5 text-sm font-medium transition-colors lg:inline-flex ${ctaStyles[theme]}`}
           >
             {nav.cta.label}
           </a>
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <MenuButton open={false} onClick={() => setMenuOpen(true)} />
           </div>
         </div>

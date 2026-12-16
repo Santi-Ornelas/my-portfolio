@@ -1,4 +1,4 @@
-import Button from '../components/Button';
+import LinkButton from '../components/LinkButton';
 import ContactForm from '../components/ContactForm';
 import Reveal from '../components/Reveal';
 import { contact } from '../content';
@@ -15,20 +15,7 @@ export default function Contact() {
           <ul className="mt-10 flex flex-wrap justify-center gap-3">
             {contact.channels.map((channel, index) => (
               <li key={channel.label}>
-                {channel.href ? (
-                  <Button
-                    href={channel.href}
-                    variant={index === 0 ? 'inverse' : 'glass'}
-                    arrow={index === 0}
-                    {...(channel.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                  >
-                    {channel.label}
-                  </Button>
-                ) : (
-                  <span className="inline-flex rounded-full px-6 py-3 text-[15px] text-white/60 ring-1 ring-inset ring-white/20">
-                    {channel.label}
-                  </span>
-                )}
+                <LinkButton {...channel} variant={index === 0 ? 'inverse' : 'glass'} arrow={index === 0} />
               </li>
             ))}
           </ul>

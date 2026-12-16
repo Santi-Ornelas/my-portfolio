@@ -37,8 +37,9 @@ export default function MobileMenu({ open, onClose, items, activeId }) {
                 href={item.href}
                 onClick={onClose}
                 aria-current={item.id === activeId ? 'true' : undefined}
-                className="font-display text-4xl font-medium tracking-tightest text-night-muted transition-colors hover:text-white aria-[current=true]:text-white"
+                className="inline-flex items-center gap-3 font-display text-4xl font-medium tracking-tightest text-night-muted transition-colors hover:text-white aria-[current=true]:text-white"
               >
+                {item.highlight && <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-bronze" />}
                 {item.label}
               </a>
             </li>

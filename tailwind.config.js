@@ -11,7 +11,10 @@ module.exports = {
         subtle: 'var(--color-subtle)',
         line: 'var(--color-line)',
         glass: 'var(--color-glass)',
-        bronze: 'var(--color-bronze)',
+        bronze: {
+          DEFAULT: 'var(--color-bronze)',
+          soft: 'var(--color-bronze-soft)',
+        },
         night: {
           DEFAULT: 'var(--color-night)',
           surface: 'var(--color-night-surface)',
